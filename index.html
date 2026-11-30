@@ -177,6 +177,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   @media (prefers-color-scheme: dark){ .toolkit-cta{background:#e8eef5;color:#0f2a44} }
   .toolkit-close{flex:0 0 auto;width:44px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:999px}
   .toolkit-close:hover{color:var(--ink)}
+  /* Subscriber panel (replaces the signup form for returning subscribers) */
+  .subscriber-panel{margin-top:12px;background:var(--blue-bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .subscriber-panel h3{margin:0 0 6px;font-size:20px;line-height:1.15}
+  .subscriber-panel p{margin:0 0 8px}
+  .subscriber-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+  .subscriber-group-link{font-weight:600;font-size:14.5px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -229,7 +235,18 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <div>
         <h2>The Aircraft <em>Market</em></h2>
         <p><strong style="color:var(--ink)">Keep up to date with what planes are on the market, and the ones that have sold or left the market — everything in one place.</strong> No hype: just the numbers from tracking the market every day, with a link out to the original source for anything you want to chase.</p>
+        <div id="beehiivFormWrap">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="c81ac6f8-1b03-420e-84aa-be32db262003"></script>
+        </div>
+        <div class="subscriber-panel" id="subscriberPanel" hidden role="region" aria-label="Already subscribed">
+          <h3>You're on the list.</h3>
+          <p>You're already subscribed, so there is nothing to fill out here.</p>
+          <p>Since you're here, take a look at The 2026 General Aviation Buyer's Toolkit: the operating cost calculator, pre-buy checklist, and valuation cheat sheet we built for buyers.</p>
+          <div class="subscriber-actions">
+            <a class="toolkit-cta" href="https://theaircraftmarket.com/toolkit">See the toolkit, $29</a>
+            <a class="subscriber-group-link" href="https://www.facebook.com/groups/2484695879004337">Or join the Facebook group</a>
+          </div>
+        </div>
       </div>
       <aside class="issue" aria-label="Issue 1 preview">
         <small>Preview · Issue #1 — from the Nov 17 scan</small>
@@ -18220,6 +18237,75 @@ render();
       fireLead();
     }
   });
+})();
+</script>
+<script>
+/* Subscriber swap: when the beehiiv loader reports this visitor is
+   already subscribed (data-bhv-suppressed="subscribed"), it hides the
+   signup form and leaves the newsletter section looking empty. Watch
+   for that state and swap the form area for a toolkit panel in the
+   same spot. If the state never appears, nothing changes and the
+   signup form stays exactly as it is. */
+(function(){
+  var swapped = false;
+  var pollTimer = null;
+  var attrObserver = null;
+
+  function isSuppressed(){
+    return !!document.querySelector('[data-bhv-suppressed="subscribed"]');
+  }
+
+  function stopWatching(){
+    if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+    if(attrObserver){ attrObserver.disconnect(); attrObserver = null; }
+  }
+
+  function swapForSubscriber(){
+    if(swapped) return;
+    swapped = true;
+    stopWatching();
+    var wrap = document.getElementById('beehiivFormWrap');
+    if(wrap){ wrap.style.display = 'none'; }
+    var section = document.getElementById('newsletter');
+    if(section){
+      var frames = section.querySelectorAll('iframe');
+      for(var i = 0; i < frames.length; i++){
+        var src = frames[i].getAttribute('src') || '';
+        if(src.indexOf('beehiiv') !== -1){ frames[i].style.display = 'none'; }
+      }
+    }
+    var panel = document.getElementById('subscriberPanel');
+    if(panel){ panel.hidden = false; }
+  }
+
+  function check(){
+    if(isSuppressed()){ swapForSubscriber(); return true; }
+    return false;
+  }
+
+  if(check()) return;
+
+  /* Watch the loader script tag and the newsletter section for the
+     suppressed attribute, since the loader runs async. */
+  var targets = [];
+  var loader = document.querySelector('script[data-beehiiv-form="c81ac6f8-1b03-420e-84aa-be32db262003"]');
+  if(loader) targets.push(loader);
+  var container = document.getElementById('newsletter');
+  if(container) targets.push(container);
+  if(targets.length && typeof MutationObserver === 'function'){
+    attrObserver = new MutationObserver(function(){ check(); });
+    for(var t = 0; t < targets.length; t++){
+      attrObserver.observe(targets[t], {attributes:true, attributeFilter:['data-bhv-suppressed'], childList:true, subtree:true});
+    }
+  }
+
+  /* Poll briefly as a backstop: every 500ms for up to 10 seconds,
+     then stop whether or not suppression was detected. */
+  var tries = 0;
+  pollTimer = setInterval(function(){
+    tries++;
+    if(check() || tries >= 20){ stopWatching(); }
+  }, 500);
 })();
 </script>
 </body>
