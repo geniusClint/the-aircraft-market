@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="The 2026 General Aviation Buyer's Toolkit: a 71-aircraft operating cost calculator, 4-phase pre-buy checklist, valuation cheat sheet, and squawk clause. $29 one-time for new subscribers." />
+    <link rel="icon" href="data:," />
+    <title>Buyer's Toolkit - The Aircraft Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --sky-50: #f0f9ff;
+        --sky-100: #e0f2fe;
+        --sky-200: #bae6fd;
+        --sky-500: #0ea5e9;
+        --sky-600: #0284c7;
+        --sky-700: #0369a1;
+        --navy-900: #0a2540;
+        --navy-800: #10365c;
+        --ink: #16283c;
+        --ink-soft: #43586e;
+        --paper: #ffffff;
+        --page: #f4f9fc;
+        --line: #d7e6f0;
+        --green: #15803d;
+        --green-bg: #dcfce7;
+        --amber: #b45309;
+        --cta: #0284c7;
+        --cta-hover: #0369a1;
+        --price-bg: #0a2540;
+        --price-ink: #ffffff;
+        --shadow: 0 18px 40px rgba(10, 37, 64, 0.12);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --sky-50: #0b2237;
+          --sky-100: #0e2c47;
+          --sky-200: #16405f;
+          --sky-500: #38bdf8;
+          --sky-600: #38bdf8;
+          --sky-700: #7dd3fc;
+          --navy-900: #eaf4fb;
+          --navy-800: #dbeefb;
+          --ink: #e8f1f8;
+          --ink-soft: #a9bfd1;
+          --paper: #0d2438;
+          --page: #071a2a;
+          --line: #1e3f5c;
+          --green: #4ade80;
+          --green-bg: #123524;
+          --amber: #fbbf24;
+          --cta: #0284c7;
+          --cta-hover: #0ea5e9;
+          --price-bg: #0e2c47;
+          --price-ink: #ffffff;
+          --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .brand, .btn, .price-big { font-family: "Libre Franklin", "Public Sans", system-ui, sans-serif; }
+      a { color: var(--sky-700); }
+
+      /* Top confirmation banner */
+      .banner {
+        background: var(--navy-900);
+        color: #fff;
+        text-align: center;
+        padding: 18px 20px 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .banner { background: #0e2c47; color: #eaf4fb; }
+      }
+      .banner-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-family: "Libre Franklin", sans-serif;
+        font-weight: 700;
+        font-size: 1.06rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .banner-check {
+        flex: 0 0 auto;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        background: #22c55e;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .banner-check svg { width: 15px; height: 15px; }
+      .banner-sub {
+        margin: 6px auto 0;
+        font-size: 0.92rem;
+        opacity: 0.85;
+        max-width: 560px;
+      }
+
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+      /* Brand line */
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 0 4px;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        color: var(--navy-900);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 36px;
+      }
+      .brand svg { width: 20px; height: 20px; color: var(--sky-600); }
+      .offer-tag {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--amber);
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        padding: 5px 12px;
+        white-space: nowrap;
+      }
+
+      /* Headline block */
+      .hero { padding: 26px 0 8px; text-align: center; }
+      .hero h1 {
+        font-size: clamp(1.9rem, 5.4vw, 2.9rem);
+        line-height: 1.14;
+        font-weight: 900;
+        letter-spacing: -0.015em;
+        color: var(--navy-900);
+        margin: 0 auto 18px;
+        max-width: 700px;
+        text-wrap: balance;
+      }
+      .hero h1 .accent { color: var(--sky-600); }
+      .subhead {
+        font-size: clamp(1.05rem, 2.6vw, 1.22rem);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        margin: 0 auto;
+        max-width: 660px;
+      }
+      .subhead strong { color: var(--ink); }
+
+      /* Video placeholder */
+      .video-slot { margin: 30px 0 6px; }
+      .video-frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: linear-gradient(160deg, var(--sky-100), var(--sky-50));
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        overflow: hidden;
+      }
+      .video-frame::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(2, 132, 199, 0.07) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+      }
+      .play-btn {
+        position: relative;
+        width: 74px; height: 74px;
+        border-radius: 50%;
+        background: var(--sky-600);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 26px rgba(2, 132, 199, 0.4);
+      }
+      @media (prefers-color-scheme: dark) {
+        .play-btn { background: #0284c7; }
+      }
+      .play-btn svg { width: 30px; height: 30px; margin-left: 4px; }
+      .video-label {
+        position: relative;
+        font-family: "Libre Franklin", sans-serif;
+        font-weight: 700;
+        font-size: 1.02rem;
+        color: var(--navy-900);
+        text-align: center;
+        padding: 0 16px;
+      }
+      .video-note {
+        position: relative;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin-top: -8px;
+      }
+
+      /* Body copy */
+      .section { padding: 30px 0 4px; }
+      .section p { margin: 0 0 16px; }
+      .pain-list {
+        list-style: none;
+        margin: 4px 0 20px;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .pain-list li {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px 14px 46px;
+        position: relative;
+        box-shadow: 0 2px 8px rgba(10, 37, 64, 0.05);
+      }
+      .pain-list li::before {
+        content: "";
+        position: absolute;
+        left: 16px; top: 20px;
+        width: 18px; height: 18px;
+        border-radius: 50%;
+        background: #fef3c7;
+        border: 1.5px solid var(--amber);
+      }
+      .pain-list li::after {
+        content: "!";
+        position: absolute;
+        left: 16px; top: 19px;
+        width: 18px;
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--amber);
+        line-height: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .pain-list li::before { background: #3a2c07; }
+      }
+
+      /* Contents */
+      .contents-head {
+        font-size: 1.45rem;
+        font-weight: 800;
+        line-height: 1.25;
+        color: var(--navy-900);
+        margin: 8px 0 20px;
+        letter-spacing: -0.01em;
+      }
+      .items { display: grid; gap: 14px; margin: 0 0 8px; }
+      .item {
+        display: flex;
+        gap: 16px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(10, 37, 64, 0.05);
+      }
+      .item-num {
+        flex: 0 0 auto;
+        width: 40px; height: 40px;
+        border-radius: 10px;
+        background: var(--sky-600);
+        color: #fff;
+        font-family: "Libre Franklin", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) {
+        .item-num { background: #0284c7; }
+      }
+      .item h3 {
+        margin: 2px 0 8px;
+        font-size: 1.06rem;
+        line-height: 1.35;
+        font-weight: 800;
+        color: var(--navy-900);
+      }
+      .item p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+      .item .format {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--sky-700);
+        background: var(--sky-100);
+        border-radius: 6px;
+        padding: 4px 9px;
+      }
+
+      /* Pricing box */
+      .pricing {
+        margin: 34px 0 8px;
+        background: var(--price-bg);
+        color: var(--price-ink);
+        border-radius: 18px;
+        padding: 32px 26px 26px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .pricing .who {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sky-200);
+        margin: 0 0 14px;
+      }
+      .price-line { margin: 0 0 4px; font-size: 1rem; color: #c9deee; }
+      .price-line s { color: #8fb3cc; }
+      .price-big {
+        font-size: clamp(3rem, 9vw, 4rem);
+        font-weight: 900;
+        line-height: 1;
+        margin: 6px 0 2px;
+      }
+      .price-big sup { font-size: 0.45em; font-weight: 800; top: -0.55em; position: relative; }
+      .price-note { margin: 8px 0 22px; font-size: 0.95rem; color: #c9deee; }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 58px;
+        padding: 15px 22px;
+        background: #f59e0b;
+        color: #231300;
+        font-weight: 800;
+        font-size: 1.08rem;
+        line-height: 1.3;
+        text-decoration: none;
+        border-radius: 12px;
+        transition: background 0.15s ease, transform 0.15s ease;
+        text-align: center;
+      }
+      .btn:hover { background: #fbbf24; }
+      .btn:active { transform: translateY(1px); }
+      .btn:focus-visible, a:focus-visible { outline: 3px solid var(--sky-500); outline-offset: 3px; }
+      .btn svg { flex: 0 0 auto; width: 20px; height: 20px; }
+      .secure-note {
+        margin: 14px 0 0;
+        font-size: 0.85rem;
+        color: #9fc0da;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+      .secure-note svg { width: 14px; height: 14px; flex: 0 0 auto; }
+      .no-thanks {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+        margin-top: 12px;
+        color: #c9deee;
+        font-size: 0.95rem;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .no-thanks:hover { color: #ffffff; }
+
+      /* Bottom repeat CTA */
+      .final-cta { padding: 30px 0 6px; text-align: center; }
+      .final-cta p {
+        font-family: "Libre Franklin", sans-serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--navy-900);
+        margin: 0 auto 16px;
+        max-width: 520px;
+        line-height: 1.4;
+      }
+      .final-cta .btn {
+        background: var(--cta);
+        color: #fff;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .final-cta .btn:hover { background: var(--cta-hover); }
+      .final-cta .price-reminder { margin: 12px 0 0; font-size: 0.92rem; color: var(--ink-soft); font-family: "Public Sans", sans-serif; font-weight: 500; }
+      .final-cta .price-reminder s { color: var(--ink-soft); }
+
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--line);
+        padding: 24px 0 34px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      footer .brand { justify-content: center; }
+      footer p { margin: 8px 0 0; }
+      footer a.site-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 8px;
+        font-weight: 600;
+      }
+
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        .item { flex-direction: column; gap: 12px; padding: 18px; }
+        .pricing { padding: 26px 18px 20px; }
+        .brand-row { padding-top: 16px; }
+        .offer-tag { font-size: 0.7rem; padding: 4px 9px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner" role="status">
+      <p class="banner-main">
+        <span class="banner-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <span>You're in! Your first weekly aircraft deals report is headed to your inbox now.</span>
+      </p>
+      <p class="banner-sub">(Before you close this page, read this one-time welcome offer for new subscribers.)</p>
+    </div>
+
+    <div class="wrap">
+      <div class="brand-row">
+        <a class="brand" href="https://theaircraftmarket.com">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2 0V8.5l-8.5 5v2l8.5-2.6v5.4l-2.3 1.7v1.5l3.3-1 3.3 1V20L13 18.3v-5.4l8.5 2.6Z"/></svg>
+          The Aircraft Market
+        </a>
+        <span class="offer-tag">One-time offer</span>
+      </div>
+
+      <header class="hero">
+        <h1>Buying a Used Airplane? Don't Wire a Single Dollar Until You Run the Numbers <span class="accent">(and Check These 24 Checkpoints)</span>.</h1>
+        <p class="subhead">Grab <strong>The 2026 General Aviation Buyer's Toolkit</strong>: the 71-aircraft operating cost and SMOH reserve calculator, the 4-phase pre-buy checklist, and the purchase agreement squawk clause smart buyers use to avoid $30,000+ surprises.</p>
+      </header>
+
+      <div class="video-slot">
+        <div class="video-frame" role="img" aria-label="Video placeholder: Watch, how the toolkit works. Video coming soon.">
+          <span class="play-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          </span>
+          <span class="video-label">Watch: how the toolkit works</span>
+          <span class="video-note">Video coming soon</span>
+        </div>
+      </div>
+
+      <section class="section" aria-label="Why this matters">
+        <p>If you're shopping for a piston single or light twin right now, you already know how easy it is to get burned by an optimistic seller:</p>
+        <ul class="pain-list">
+          <li>An engine with 1,400 hours SMOH that looks "cheap" until you calculate the $45,000 overhaul liability sitting right around the corner.</li>
+          <li>A "clean" hangar queen with camshaft corrosion that a standard compression test misses completely.</li>
+          <li>An asking price inflated by $40,000 for avionics that are really only worth $20k on the open market.</li>
+        </ul>
+        <p>When you're preparing to spend $80,000 to $500,000+ on an aircraft, guessing your annual ownership cost or skipping one line item on a pre-buy inspection can cost you five figures. That's why we built The 2026 General Aviation Buyer's Toolkit, so you can evaluate any listing in 5 minutes and negotiate from hard data instead of emotion.</p>
+      </section>
+
+      <section class="section" aria-label="What you get">
+        <h2 class="contents-head">Here's everything you get instant access to today:</h2>
+        <div class="items">
+          <article class="item">
+            <span class="item-num" aria-hidden="true">1</span>
+            <div>
+              <h3>The 71-Aircraft Operating Cost and Side-by-Side Comparison Calculator</h3>
+              <p>Compare any two aircraft side-by-side (for example, a Beechcraft Bonanza A36 vs. a Cessna 210, or a single vs. a light twin). Enter your planned flight hours, local fuel price, hangar rent, loan terms, and current engine SMOH hours to see your true cost per flight hour, monthly cash flow, and exact accrued engine overhaul reserve.</p>
+              <span class="format">Google Sheets + Excel</span>
+            </div>
+          </article>
+
+          <article class="item">
+            <span class="item-num" aria-hidden="true">2</span>
+            <div>
+              <h3>The 4-Phase "Kill-Switch" Pre-Buy Inspection Checklist</h3>
+              <p>A step-by-step gatekeeper checklist designed to catch deal-breakers before you waste $3,000 on shop labor, covering remote FAA/NTSB/logbook audits, cold-start ramp tests, mandatory borescope and spar corrosion checks, and FAA escrow closing steps.</p>
+              <span class="format">Printable PDF + interactive sheet</span>
+            </div>
+          </article>
+
+          <article class="item">
+            <span class="item-num" aria-hidden="true">3</span>
+            <div>
+              <h3>"Is This Listing Overpriced?" Valuation and Red-Flag Cheat Sheet</h3>
+              <p>The 5 core valuation adjustment rules (including the 50% avionics rule, SMOH reserve math, and hangar-queen calendar discounts) so you know exactly how much to deduct from a seller's asking price.</p>
+              <span class="format">PDF guide</span>
+            </div>
+          </article>
+
+          <article class="item">
+            <span class="item-num" aria-hidden="true">4</span>
+            <div>
+              <h3>Copy-Paste Purchase Agreement "Airworthiness Squawk Clause"</h3>
+              <p>Protect your $2,500 to $5,000 earnest money deposit with plug-and-play contingency language requiring the seller to repair airworthiness findings, credit you at closing, or refund your deposit in full.</p>
+              <span class="format">Template</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pricing" aria-label="Pricing and checkout">
+        <p class="who">New subscriber one-time offer</p>
+        <p class="price-line">Regular price: <s>$79</s></p>
+        <p class="price-big"><sup>$</sup>29</p>
+        <p class="price-note">One-time payment. Instant digital download, yours to keep forever.</p>
+        <a class="btn" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
+          Yes! Send Me The Complete Buyer's Toolkit ($29)
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="secure-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Secure checkout on Whop. Access is delivered right after checkout.
+        </p>
+        <a class="no-thanks" href="https://theaircraftmarket.com">No thanks, I'll just wait for the free weekly aircraft deals email.</a>
+      </section>
+
+      <section class="final-cta" aria-label="Get the toolkit">
+        <p>Evaluate your next listing in 5 minutes, with the numbers in front of you.</p>
+        <a class="btn" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
+          Yes! Send Me The Complete Buyer's Toolkit ($29)
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="price-reminder">New subscriber price: $29 one-time (regular <s>$79</s>). Yours to keep forever.</p>
+      </section>
+
+      <footer>
+        <a class="brand" href="https://theaircraftmarket.com">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2 0V8.5l-8.5 5v2l8.5-2.6v5.4l-2.3 1.7v1.5l3.3-1 3.3 1V20L13 18.3v-5.4l8.5 2.6Z"/></svg>
+          The Aircraft Market
+        </a>
+        <p><a class="site-link" href="https://theaircraftmarket.com">theaircraftmarket.com</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
