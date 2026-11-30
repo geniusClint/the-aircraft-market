@@ -170,6 +170,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   .issue small{color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
   .issue ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
   .issue ul b{color:var(--ink)}
+  /* Toolkit banner */
+  .toolkit-banner{margin-top:12px;background:var(--blue-bg);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px 10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .toolkit-banner p{margin:0;flex:1 1 260px;font-size:14.5px;color:var(--ink)}
+  .toolkit-cta{flex:0 0 auto;background:var(--navy);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+  @media (prefers-color-scheme: dark){ .toolkit-cta{background:#e8eef5;color:#0f2a44} }
+  .toolkit-close{flex:0 0 auto;width:44px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;border-radius:999px}
+  .toolkit-close:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -193,6 +200,29 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
     </div>
   </section>
+
+  <div class="toolkit-banner" id="toolkitBanner" role="region" aria-label="Buyer's toolkit offer">
+    <p>Buying a plane? Get <strong>The 2026 General Aviation Buyer's Toolkit</strong>: operating cost calculator, pre-buy checklist, and valuation cheat sheet.</p>
+    <a class="toolkit-cta" href="https://theaircraftmarket.com/toolkit">See the toolkit, $29</a>
+    <button class="toolkit-close" id="toolkitClose" type="button" aria-label="Dismiss toolkit banner">&times;</button>
+  </div>
+  <script>
+  (function(){
+    var KEY = 'tam-toolkit-banner-dismissed';
+    var banner = document.getElementById('toolkitBanner');
+    if(!banner) return;
+    try {
+      if(window.localStorage && window.localStorage.getItem(KEY) === '1'){ banner.style.display = 'none'; return; }
+    } catch(e){}
+    var closeBtn = document.getElementById('toolkitClose');
+    if(closeBtn){
+      closeBtn.addEventListener('click', function(){
+        banner.style.display = 'none';
+        try { window.localStorage.setItem(KEY, '1'); } catch(e){}
+      });
+    }
+  })();
+  </script>
 
   <section class="news" id="newsletter" aria-label="The Aircraft Market newsletter">
     <div class="news-grid">
@@ -18122,10 +18152,11 @@ render();
 <script>
 /* Meta Pixel + TikTok Pixel: fire a Lead event (Meta) and a
    CompleteRegistration event (TikTok) once when the beehiiv signup form
-   (c81ac6f8-1b03-420e-84aa-be32db262003) reaches its success state.
-   Detection is scoped to the newsletter section's rendered DOM and to
-   messages from the beehiiv embed only — the page body and script
-   source are never scanned, and nothing fires on page load. */
+   (c81ac6f8-1b03-420e-84aa-be32db262003) reaches its success state,
+   then redirect to the toolkit offer page. Detection is scoped to the
+   newsletter section's rendered DOM and to messages from the beehiiv
+   embed only — the page body and script source are never scanned, and
+   nothing fires on page load, on submit, or on validation errors. */
 (function(){
   var leadFired = false;
   function fireLead(){
@@ -18133,6 +18164,7 @@ render();
     leadFired = true;
     if(typeof window.fbq === 'function'){ window.fbq('track', 'Lead'); }
     if(window.ttq && typeof window.ttq.track === 'function'){ window.ttq.track('CompleteRegistration'); }
+    setTimeout(function(){ window.location.href = 'https://theaircraftmarket.com/toolkit'; }, 1000);
   }
   /* Split so this script's own source never contains the full phrase. */
   var SUCCESS_TEXT = 'Thanks for ' + 'subscribing';
