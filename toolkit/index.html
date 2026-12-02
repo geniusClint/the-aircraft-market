@@ -625,6 +625,69 @@
         var fallbackMode = false;
         var pollTimer = null;
 
+        /* GA4 video tracking via GTM dataLayer. Each event fires at most
+           once per page load. The fallback iframe has no player API, so
+           fallbackMode simply never gets tracking. */
+        var VIDEO_ID = "1JaueW9sWRA";
+        var playFired = false;
+        var unmuteFired = false;
+        var milestonesFired = {};
+        var MILESTONES = [25, 50, 75, 95];
+        var trackTimer = null;
+
+        function pushEvent(payload) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(payload);
+        }
+
+        function firePlay() {
+          if (!playFired) {
+            playFired = true;
+            pushEvent({ event: "vsl_play", video_id: VIDEO_ID });
+          }
+        }
+
+        function fireUnmute() {
+          if (!unmuteFired) {
+            unmuteFired = true;
+            pushEvent({ event: "vsl_unmute", video_id: VIDEO_ID });
+          }
+        }
+
+        function checkProgress() {
+          if (!player || !playerReady) { return; }
+          if (typeof player.getCurrentTime !== "function" || typeof player.getDuration !== "function") { return; }
+          var duration = player.getDuration();
+          if (!duration || duration <= 0) { return; }
+          var percent = (player.getCurrentTime() / duration) * 100;
+          for (var i = 0; i < MILESTONES.length; i++) {
+            var m = MILESTONES[i];
+            if (percent >= m && !milestonesFired[m]) {
+              milestonesFired[m] = true;
+              pushEvent({ event: "vsl_progress", video_percent: m });
+            }
+          }
+        }
+
+        function trackTick() {
+          /* Catches unmutes through the YouTube player's own controls. */
+          checkUnmuted();
+          checkProgress();
+        }
+
+        function startTracking() {
+          if (!trackTimer) {
+            trackTimer = setInterval(trackTick, 1000);
+          }
+        }
+
+        function stopTracking() {
+          if (trackTimer) {
+            clearInterval(trackTimer);
+            trackTimer = null;
+          }
+        }
+
         function hideOverlay() {
           if (overlay && !overlay.classList.contains("is-hidden")) {
             overlay.classList.add("is-hidden");
@@ -638,6 +701,7 @@
         function checkUnmuted() {
           if (player && playerReady && typeof player.isMuted === "function") {
             if (!player.isMuted()) {
+              fireUnmute();
               hideOverlay();
             }
           }
@@ -654,6 +718,8 @@
             hideOverlay();
             return;
           }
+          /* A tap on the Tap for sound overlay counts as an unmute. */
+          fireUnmute();
           if (player && playerReady) {
             try {
               player.seekTo(0, true);
@@ -687,8 +753,16 @@
                 event.target.playVideo();
                 startPolling();
               },
-              onStateChange: function () {
+              onStateChange: function (event) {
                 checkUnmuted();
+                if (typeof YT !== "undefined" && YT.PlayerState) {
+                  if (event.data === YT.PlayerState.PLAYING) {
+                    firePlay();
+                    startTracking();
+                  } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                    stopTracking();
+                  }
+                }
               }
             }
           });
