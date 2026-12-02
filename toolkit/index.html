@@ -545,7 +545,7 @@
           </button>
         </div>
         <div class="early-buy">
-          <a class="btn" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
+          <a class="btn" data-buy-button data-buy-location="below_video" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
             Yes! Send Me The Complete Buyer's Toolkit ($29)
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -608,7 +608,7 @@
         <p class="price-line">Regular price: <s>$79</s></p>
         <p class="price-big"><sup>$</sup>29</p>
         <p class="price-note">One-time payment. Instant digital download, yours to keep forever.</p>
-        <a class="btn" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
+        <a class="btn" data-buy-button data-buy-location="pricing" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
           Yes! Send Me The Complete Buyer's Toolkit ($29)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -621,7 +621,7 @@
 
       <section class="final-cta" aria-label="Get the toolkit">
         <p>Evaluate your next listing in 5 minutes, with the numbers in front of you.</p>
-        <a class="btn" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
+        <a class="btn" data-buy-button data-buy-location="final" href="https://whop.com/the-aircraft-market/aircraft-buyers-toolkit">
           Yes! Send Me The Complete Buyer's Toolkit ($29)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -753,6 +753,33 @@
 
         if (overlay) {
           overlay.addEventListener("click", playWithSound);
+        }
+
+        /* GA4 buy button tracking via GTM dataLayer. Every Whop buy
+           button pushes a named buy_click event on click, with the
+           button location so the three buttons report separately in
+           GA4. GTM picks this up with a Custom Event trigger named
+           buy_click. Unlike the video events, this fires on every
+           click, not just the first one. */
+        var buyButtons = document.querySelectorAll("a[data-buy-button]");
+        for (var b = 0; b < buyButtons.length; b++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              var text = "";
+              if (btn.textContent) {
+                text = btn.textContent.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+              }
+              pushEvent({
+                event: "buy_click",
+                button_location: btn.getAttribute("data-buy-location") || "",
+                button_text: text,
+                link_url: btn.href,
+                product: "aviation_buyers_toolkit",
+                price: 29,
+                currency: "USD"
+              });
+            });
+          })(buyButtons[b]);
         }
 
         window.onYouTubeIframeAPIReady = function () {
