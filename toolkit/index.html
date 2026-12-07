@@ -382,6 +382,39 @@
         padding: 4px 9px;
       }
 
+      /* Guarantee */
+      .guarantee {
+        margin: 34px 0 4px;
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        padding: 26px;
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        box-shadow: 0 2px 10px rgba(10, 37, 64, 0.05);
+      }
+      .guarantee-badge {
+        flex: 0 0 auto;
+        width: 52px; height: 52px;
+        border-radius: 50%;
+        background: var(--green-bg);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .guarantee-badge svg { width: 28px; height: 28px; }
+      .guarantee h2 {
+        margin: 2px 0 8px;
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--navy-900);
+      }
+      .guarantee p { margin: 0; color: var(--ink-soft); font-size: 0.99rem; }
+      .guarantee p strong { color: var(--ink); }
+
       /* Pricing box */
       .pricing {
         margin: 34px 0 8px;
@@ -442,6 +475,16 @@
         gap: 7px;
       }
       .secure-note svg { width: 14px; height: 14px; flex: 0 0 auto; }
+      .guarantee-note {
+        margin: 10px 0 0;
+        font-size: 0.88rem;
+        color: #9fc0da;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+      .guarantee-note svg { width: 14px; height: 14px; flex: 0 0 auto; }
       .no-thanks {
         display: inline-flex;
         align-items: center;
@@ -498,6 +541,7 @@
       @media (max-width: 560px) {
         body { font-size: 16px; }
         .item { flex-direction: column; gap: 12px; padding: 18px; }
+        .guarantee { flex-direction: column; gap: 12px; padding: 20px; }
         .pricing { padding: 26px 18px 20px; }
         .brand-row { padding-top: 16px; }
         .offer-tag { font-size: 0.7rem; padding: 4px 9px; }
@@ -603,6 +647,16 @@
         </div>
       </section>
 
+      <section class="guarantee" aria-label="30-day money-back guarantee">
+        <span class="guarantee-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.8L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        </span>
+        <div>
+          <h2>The 30-Day Money-Back Guarantee</h2>
+          <p>Use it on one real listing within 30 days. If it does not change how you shop, email me and I will refund you.</p>
+        </div>
+      </section>
+
       <section class="pricing" aria-label="Pricing and checkout">
         <p class="who">New subscriber one-time offer</p>
         <p class="price-line">Regular price: <s>$79</s></p>
@@ -616,6 +670,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           Secure checkout on Whop. Access is delivered right after checkout.
         </p>
+        <p class="guarantee-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.8L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+          Use it on one real listing within 30 days. If it does not change how you shop, email me and I will refund you.
+        </p>
         <a class="no-thanks" href="https://theaircraftmarket.com">No thanks, I'll just wait for the free weekly aircraft deals email.</a>
       </section>
 
@@ -625,7 +683,7 @@
           Yes! Send Me The Complete Buyer's Toolkit ($29)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <p class="price-reminder">New subscriber price: $29 one-time (regular <s>$79</s>). Yours to keep forever.</p>
+        <p class="price-reminder">New subscriber price: $29 one-time (regular <s>$79</s>). Yours to keep forever. Use it on one real listing within 30 days. If it does not change how you shop, email me and I will refund you.</p>
       </section>
 
       <footer>
